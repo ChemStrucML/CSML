@@ -60,16 +60,16 @@ Every atom in the structure is declared explicitly.
 <atom id="H1" element="H" />
 ```
 
-| Attribute     | Required | Description                                              |
-| ------------- | -------- | -------------------------------------------------------- |
-| `id`          | yes      | Unique identifier within the molecule scope              |
-| `element`     | yes      | Chemical symbol (`C`, `N`, `O`, `H`, `Fe`, …)           |
-| `isotope`     | no       | Mass number (e.g. `isotope="14"` for ¹⁴C)               |
-| `charge`      | no       | Formal charge as signed integer (`+1`, `-1`)             |
-| `radical`     | no       | Unpaired electrons: `singlet`, `doublet`, `triplet`      |
-| `chirality`   | no       | `R`, `S`, or `none` (CIP convention)                     |
-| `label`       | no       | Human-readable label for display (e.g. `"Cα"`)          |
-| `implicit-h`  | no       | Integer. Number of implicit hydrogens (default: `auto`)  |
+| Attribute    | Required | Description                                             |
+|--------------|----------|---------------------------------------------------------|
+| `id`         | yes      | Unique identifier within the molecule scope             |
+| `element`    | yes      | Chemical symbol (`C`, `N`, `O`, `H`, `Fe`, …)           |
+| `isotope`    | no       | Mass number (e.g. `isotope="14"` for ¹⁴C)               |
+| `charge`     | no       | Formal charge as signed integer (`+1`, `-1`)            |
+| `radical`    | no       | Unpaired electrons: `singlet`, `doublet`, `triplet`     |
+| `chirality`  | no       | `R`, `S`, or `none` (CIP convention)                    |
+| `label`      | no       | Human-readable label for display (e.g. `"Cα"`)          |
+| `implicit-h` | no       | Integer. Number of implicit hydrogens (default: `auto`) |
 
 #### Implicit Hydrogens
 
@@ -111,14 +111,14 @@ A bond connects exactly two atoms.
 <bond from="C1" to="O1" order="double" />
 ```
 
-| Attribute   | Required | Description                                                           |
-| ----------- | -------- | --------------------------------------------------------------------- |
-| `from`      | yes      | `id` of the first atom                                                |
-| `to`        | yes      | `id` of the second atom                                               |
-| `order`     | yes      | `single`, `double`, `triple`, `aromatic`, `dative`, `hydrogen`, `any` |
-| `stereo`    | no       | `E`, `Z`, `cis`, `trans`, `none` (for double bonds)                   |
-| `id`        | no       | Optional unique id for the bond itself                                |
-| `display`   | no       | Hint: `solid`, `dashed`, `wedge`, `hatch` (for 3D depiction)         |
+| Attribute | Required | Description                                                           |
+|-----------|----------|-----------------------------------------------------------------------|
+| `from`    | yes      | `id` of the first atom                                                |
+| `to`      | yes      | `id` of the second atom                                               |
+| `order`   | yes      | `single`, `double`, `triple`, `aromatic`, `dative`, `hydrogen`, `any` |
+| `stereo`  | no       | `E`, `Z`, `cis`, `trans`, `none` (for double bonds)                   |
+| `id`      | no       | Optional unique id for the bond itself                                |
+| `display` | no       | Hint: `solid`, `dashed`, `wedge`, `hatch`                             |
 
 #### Bond Order Notes
 
@@ -221,12 +221,12 @@ Rings are first-class citizens in CSML to properly handle aromaticity and fused 
 </ring>
 ```
 
-| Attribute   | Required | Description                                             |
-| ----------- | -------- | ------------------------------------------------------- |
-| `id`        | yes      | Unique identifier for the ring                          |
-| `size`      | yes      | Number of members (must match `<member>` count)         |
-| `aromatic`  | no       | `true` / `false` — if true, all internal bonds become aromatic |
-| `name`      | no       | Common name for display                                 |
+| Attribute  | Required | Description                                                    |
+|------------|----------|----------------------------------------------------------------|
+| `id`       | yes      | Unique identifier for the ring                                 |
+| `size`     | yes      | Number of members (must match `<member>` count)                |
+| `aromatic` | no       | `true` / `false` — if true, all internal bonds become aromatic |
+| `name`     | no       | Common name for display                                        |
 
 When `aromatic="true"`, you **may omit** individual `<bond>` elements between ring members — the parser infers an aromatic bond between each consecutive member and closes the ring from last to first.
 
@@ -295,10 +295,10 @@ The `<anchor>` element marks the atom(s) that serve as connection points to the 
 </group-ref>
 ```
 
-| Attribute | Description                                    |
-| --------- | ---------------------------------------------- |
-| `ref`     | The `id` of the `<group>` to instantiate       |
-| `id`      | Unique id for this particular instance          |
+| Attribute | Description                              |
+|-----------|------------------------------------------|
+| `ref`     | The `id` of the `<group>` to instantiate |
+| `id`      | Unique id for this particular instance   |
 
 Each `<group-ref>` creates an independent copy — atoms inside are scoped as `{ref-id}.{atom-id}` (e.g. `oh1.O`).
 
@@ -348,12 +348,12 @@ This is the core feature for describing polymers, oligomers, and any structure w
 </repeat>
 ```
 
-| Attribute    | Required | Description                                                                 |
-| ------------ | -------- | --------------------------------------------------------------------------- |
-| `id`         | yes      | Unique identifier                                                           |
-| `n`          | yes      | Repetition count: a positive integer, or a variable like `"n"`, `"m"`       |
-| `end-groups` | no       | `open` (dangling bonds), `capped` (see §8.3), `cyclic` (ring closure)      |
-| `label`      | no       | Display label (e.g. `"repeat unit A"`)                                      |
+| Attribute    | Required | Description                                                           |
+|--------------|----------|-----------------------------------------------------------------------|
+| `id`         | yes      | Unique identifier                                                     |
+| `n`          | yes      | Repetition count: a positive integer, or a variable like `"n"`, `"m"` |
+| `end-groups` | no       | `open` (dangling bonds), `capped` (see §8.3), `cyclic` (ring closure) |
+| `label`      | no       | Display label (e.g. `"repeat unit A"`)                                |
 
 ### 8.2 `<connector>` — How Units Link
 
@@ -431,7 +431,7 @@ Repeat units can nest, enabling block copolymers and branched repetition.
 ```
 
 | `pattern` Value | Meaning                                          |
-| --------------- | ------------------------------------------------ |
+|-----------------|--------------------------------------------------|
 | `alternating`   | Strict A-B-A-B-…                                 |
 | `random`        | Statistical distribution at the given `ratio`    |
 | `block`         | Contiguous blocks of each monomer                |
@@ -969,17 +969,17 @@ While primarily a structure language, CSML can sketch reactions:
 
 The complete `<atom>` element attribute reference:
 
-| Attribute    | Type    | Default  | Values / Range                         |
-| ------------ | ------- | -------- | -------------------------------------- |
-| `id`         | string  | —        | Unique within scope                    |
-| `element`    | string  | —        | Any valid element symbol               |
-| `isotope`    | integer | natural  | Mass number                            |
-| `charge`     | integer | 0        | Signed integer                         |
-| `radical`    | enum    | none     | `singlet`, `doublet`, `triplet`        |
-| `chirality`  | enum    | none     | `R`, `S`, `none`                       |
-| `implicit-h` | integer | auto     | 0–n, or `auto`                         |
-| `label`      | string  | —        | Free text                              |
-| `hybridisation` | enum | —        | `sp`, `sp2`, `sp3`, `sp3d`, `sp3d2`   |
+| Attribute       | Type    | Default | Values / Range                      |
+|-----------------|---------|---------|-------------------------------------|
+| `id`            | string  | —       | Unique within scope                 |
+| `element`       | string  | —       | Any valid element symbol            |
+| `isotope`       | integer | natural | Mass number                         |
+| `charge`        | integer | 0       | Signed integer                      |
+| `radical`       | enum    | none    | `singlet`, `doublet`, `triplet`     |
+| `chirality`     | enum    | none    | `R`, `S`, `none`                    |
+| `implicit-h`    | integer | auto    | 0–n, or `auto`                      |
+| `label`         | string  | —       | Free text                           |
+| `hybridisation` | enum    | —       | `sp`, `sp2`, `sp3`, `sp3d`, `sp3d2` |
 
 ---
 
@@ -1008,7 +1008,7 @@ This allows communities (biochemistry, crystallography, materials science) to ex
 ## 14. Design Decisions Summary
 
 | Decision                            | Rationale                                                     |
-| ----------------------------------- | ------------------------------------------------------------- |
+|-------------------------------------|---------------------------------------------------------------|
 | XML-based                           | Hierarchical, self-documenting, wide tooling support          |
 | Explicit atoms, not line notation   | Avoids ambiguity of SMILES; supports 3D and geometry natively |
 | `aromatic` as a bond order          | Better than alternating single/double for delocalised systems |
@@ -1017,25 +1017,25 @@ This allows communities (biochemistry, crystallography, materials science) to ex
 | `<group>` with `<anchor>`           | Composable, reusable fragments with explicit attachment logic |
 | Geometry as optional overlay        | Same CSML file works for topological OR spatial descriptions  |
 | `implicit-h="auto"` default         | Reduces verbosity by 60–80% for organic molecules             |
-| Variables for repeat counts          | Polymers rarely have exact n; symbolic values are essential   |
+| Variables for repeat counts         | Polymers rarely have exact n; symbolic values are essential   |
 | Separation of topology and geometry | Parsers can work at whichever level of detail they need       |
 
 ---
 
 ## Appendix A: CSML vs Existing Formats
 
-| Feature                   | CSML   | SMILES | MOL/SDF | CML    | InChI  |
-| ------------------------- | ------ | ------ | ------- | ------ | ------ |
-| Human-readable            | ✓      | ✓      | ✗       | ✓      | ✗      |
-| Polymer repeat units      | ✓      | ✗      | ~       | ✗      | ✗      |
-| Copolymer patterns        | ✓      | ✗      | ✗       | ✗      | ✗      |
-| Aromatic ring systems     | ✓      | ✓      | ✓       | ✓      | ✓      |
-| 3D geometry               | ✓      | ✗      | ✓       | ✓      | ✗      |
-| Reusable fragments/groups | ✓      | ✗      | ✗       | ~      | ✗      |
-| Reaction support          | ✓      | ✓      | ✓       | ✓      | ✗      |
-| Extensible (namespaces)   | ✓      | ✗      | ✗       | ✓      | ✗      |
-| End-group specification   | ✓      | ✗      | ✗       | ✗      | ✗      |
-| Bond-angle / torsion      | ✓      | ✗      | ~       | ✓      | ✗      |
+| Feature                   | CSML | SMILES | MOL/SDF | CML | InChI |
+|---------------------------|------|--------|---------|-----|-------|
+| Human-readable            | ✓    | ✓      | ✗       | ✓   | ✗     |
+| Polymer repeat units      | ✓    | ✗      | ~       | ✗   | ✗     |
+| Copolymer patterns        | ✓    | ✗      | ✗       | ✗   | ✗     |
+| Aromatic ring systems     | ✓    | ✓      | ✓       | ✓   | ✓     |
+| 3D geometry               | ✓    | ✗      | ✓       | ✓   | ✗     |
+| Reusable fragments/groups | ✓    | ✗      | ✗       | ~   | ✗     |
+| Reaction support          | ✓    | ✓      | ✓       | ✓   | ✗     |
+| Extensible (namespaces)   | ✓    | ✗      | ✗       | ✓   | ✗     |
+| End-group specification   | ✓    | ✗      | ✗       | ✗   | ✗     |
+| Bond-angle / torsion      | ✓    | ✗      | ~       | ✓   | ✗     |
 
 ---
 
