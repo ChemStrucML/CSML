@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<csml version="0.2">
+    <meta>
+        <!-- optional metadata -->
+    </meta>
+    <fragment-library>
+        <group id="std:hydroxyl">
+            <atom id="O" element="O"/>
+            <atom id="H" element="H"/>
+            <bond from="O" to="H" order="single"/>
+            <anchor atom="O" role="attach"/>
+        </group>
+
+        <group id="std:amino">
+            <atom id="N" element="N"/>
+            <atom id="H1" element="H"/>
+            <atom id="H2" element="H"/>
+            <bond from="N" to="H1" order="single"/>
+            <bond from="N" to="H2" order="single"/>
+            <anchor atom="N" role="attach"/>
+        </group>
+
+        <group id="std:carboxyl">
+            <atom id="C" element="C"/>
+            <atom id="O1" element="O"/>
+            <atom id="O2" element="O"/>
+            <atom id="H" element="H"/>
+            <bond from="C" to="O1" order="double"/>
+            <bond from="C" to="O2" order="single"/>
+            <bond from="O2" to="H" order="single"/>
+            <anchor atom="C" role="attach"/>
+        </group>
+
+        <group id="std:carbonyl">
+            <atom id="C" element="C"/>
+            <atom id="O" element="O"/>
+            <bond from="C" to="O" order="double"/>
+            <anchor atom="C" role="attach"/>
+        </group>
+
+        <group id="std:methyl">
+            <atom id="C" element="C" implicit-h="3"/>
+            <anchor atom="C" role="attach"/>
+        </group>
+
+        <group id="std:methylene">
+            <atom id="C" element="C" implicit-h="2"/>
+            <anchor atom="C" role="head"/>
+            <anchor atom="C" role="tail"/>
+        </group>
+
+        <group id="std:amide">
+            <atom id="C" element="C"/>
+            <atom id="O" element="O"/>
+            <atom id="N" element="N"/>
+            <atom id="H" element="H"/>
+            <bond from="C" to="O" order="double"/>
+            <bond from="C" to="N" order="single"/>
+            <bond from="N" to="H" order="single"/>
+            <anchor atom="C" role="head"/>
+            <anchor atom="N" role="tail"/>
+        </group>
+
+        <group id="std:phenyl">
+            <atom-list element="C" prefix="C" from="1" to="6"/>
+            <ring id="r" size="6" aromatic="true">
+                <member atom="C1"/>
+                <member atom="C2"/>
+                <member atom="C3"/>
+                <member atom="C4"/>
+                <member atom="C5"/>
+                <member atom="C6"/>
+            </ring>
+            <anchor atom="C1" role="attach"/>
+        </group>
+
+        <group id="std:ester">
+            <atom id="C" element="C"/>
+            <atom id="O1" element="O"/>
+            <atom id="O2" element="O"/>
+            <bond from="C" to="O1" order="double"/>
+            <bond from="C" to="O2" order="single"/>
+            <anchor atom="C" role="head"/>
+            <anchor atom="O2" role="tail"/>
+        </group>
+
+        <group id="std:nitro">
+            <atom id="N" element="N" charge="+1"/>
+            <atom id="O1" element="O"/>
+            <atom id="O2" element="O" charge="-1"/>
+            <bond from="N" to="O1" order="double"/>
+            <bond from="N" to="O2" order="single"/>
+            <anchor atom="N" role="attach"/>
+        </group>
+
+        <group id="std:cyano">
+            <atom id="C" element="C"/>
+            <atom id="N" element="N"/>
+            <bond from="C" to="N" order="triple"/>
+            <anchor atom="C" role="attach"/>
+        </group>
+
+        <group id="std:chloro">
+            <atom id="Cl" element="Cl"/>
+            <anchor atom="Cl" role="attach"/>
+        </group>
+    </fragment-library>
+</csml>
